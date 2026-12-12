@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"kind":"a","種類 ①":"A-type","name":"DD red","色":"#ff0000","サイズ":2.0},"geometry":{"type":"Point","coordinates":[139.75,35.68]}},
+{"type":"Feature","properties":{"kind":"b","種類 ①":"B-type","name":"DD blue","色":"#0000ff","サイズ":3.0},"geometry":{"type":"Point","coordinates":[139.77,35.68]}}
+]}

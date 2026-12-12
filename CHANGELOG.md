@@ -1,5 +1,13 @@
 # Changelog
 
+## v22.21.0
+- 強化: **QGIS `.qml` スタイルの Re:Earth 変換を Canvas 現行エンジン基準へ大幅拡張**
+  - vendored `qml-style.js` を KASUGAI Canvas 現行の QML パーサ/シンボル解決へ追従し、Re:Earth 用の機能フラグと ZIP メンバ/空間ユーティリティ shim（`qml-reearth-shim.js`）を追加。`.kasc` ZIP 内 QML・SVG 参照も inline classic script 環境で解決可能にした
+  - `qml-to-reearth.js` を再実装し、categorized / graduated / RuleBased / singleSymbol / embeddedSymbol / nullSymbol / 25dRenderer を Re:Earth appearance へ変換。QGIS4 の複数 `<val>` カテゴリ、ネスト rule、ELSE、fallback category、rule-based labeling、ラベル背景/配置に対応
+  - データ定義プロパティ（色・サイズ・線幅）を静的サンプルへ潰さず、可能な式は Re:Earth/JSEP の per-feature expression として出力。日本語・空白・記号を含む属性名は `${rootProperties}[...]` 経由で参照し、QGIS の `if`/`CASE`、比較、AND/OR/NOT、IN、IS NULL、`color_rgb`/`color_rgba`、型変換の主要 subset を変換
+  - ハッチ/グラデーション/パターン塗り、破線、線装飾、GeometryGenerator、縮尺依存式、文字列連接/未対応関数など Re:Earth で表現できない要素は近似または fallback とし、warning を明示
+- 検証: `workbench/qml_verify.js` + QML有/無の smoke GeoJSON/QML fixtures を追加し `npm run test:qml` で direct translation、QML付き実レイヤ、QMLなし既定 appearance レイヤを Workbench で自動確認。QMLなしレイヤーと既定線の表示を確認。`node workbench/check_inline_scripts.js`、`tsc` もパス
+
 ## v22.20.0
 - 追加: **計測パネルに方位角（Bearing）モードを追加**（issue #41）
   - Measure タブに Bearing ボタンを追加。polyline スケッチで2点を指定（ダブルクリック確定）すると `geodesicInverse` で始点方位角・終点方位角（逆方位角相当）・地表距離を算出しステータス行へ表示

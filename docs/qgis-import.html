@@ -74,6 +74,23 @@
 </tbody>
 </table>
 
+<h2>QML → Re:Earth 変換の対応範囲（v22.21.0〜）</h2>
+<p><code>style=*.qml</code> は Canvas と同系統の QML パーサで解析し、Re:Earth の
+<code>marker</code> / <code>polyline</code> / <code>polygon</code> appearance へ宣言的に変換します。
+単純なベクタースタイルは概ねそのまま表示できますが、Cesium を直接描画する Canvas と違い、
+Re:Earth プラグイン API の表現範囲へ近似する方式です。</p>
+<table>
+<thead><tr><th>項目</th><th>Re:Earth での扱い</th></tr></thead>
+<tbody>
+<tr><td>レンダラ</td><td>singleSymbol / categorizedSymbol（QGIS4 の複数 <code>&lt;val&gt;</code> 含む）/ graduatedSymbol / RuleBased（ネスト・ELSE）/ embeddedSymbol / nullSymbol。25dRenderer は固定 extrusion 近似。pointCluster / pointDisplacement / mergedFeatureRenderer / invertedPolygonRenderer は個別地物または非マスク近似で warning</td></tr>
+<tr><td>シンボル</td><td>SimpleMarker・SVG/Raster/Font 系マーカーは可能な範囲で画像化。SimpleLine・SimpleFill を線色/幅・塗り/境界へ変換。複数シンボルレイヤは上位レイヤまたは単色近似になる場合があります</td></tr>
+<tr><td>データ定義プロパティ</td><td>色・サイズ・線幅のフィールド参照と、Re:Earth 式で表現できる QGIS 式を地物ごとに評価。日本語・空白・記号を含む属性名も <code>rootProperties</code> 経由で参照。if/CASE、比較、AND/OR/NOT、IN、IS NULL、数値・文字列・色関数の一部に対応</td></tr>
+<tr><td>ラベル</td><td>simple/rule-based labeling のフィールドまたは対応可能な式、フォント・色・バッファ/背景の近似、quadOffset 由来の配置に対応</td></tr>
+<tr><td>縮尺範囲</td><td>レイヤ/ルールの縮尺範囲は Re:Earth appearance の near/far へ union 近似。縮尺依存式そのものはズーム毎に再評価できないため静的値へ退化し warning</td></tr>
+<tr><td>未対応・近似</td><td>破線/点線、線装飾、ハッチ/グラデーション/パターン塗り、GeometryGenerator、heatmap、diagram、文字列連接・LIKE/ILIKE・正規表現・高度なQGIS関数、地物ジオメトリ依存式。これらは可能な場合は色や単純形状へ近似し、警告を Layers パネル/console に出します</td></tr>
+</tbody>
+</table>
+
 <h2>Canvas 側の受け方（参考）</h2>
 <p>KASUGAI Canvas 本体は同じパッケージを <code>?kasc=&lt;zip URL&gt;</code> で直接取り込みます
 （ブラウザ内解凍＋<code>kasczip://</code> メンバ参照、geo_suite と同構造）。</p>

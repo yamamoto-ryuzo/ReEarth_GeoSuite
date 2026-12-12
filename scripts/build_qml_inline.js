@@ -10,6 +10,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const TARGET = path.join(ROOT, "geo_suite", "src", "layers-and-tiles-list.ts");
 const FILES = [
+  path.join(ROOT, "geo_suite", "vendor", "qml-reearth-shim.js"),
   path.join(ROOT, "geo_suite", "vendor", "qml-style.js"),
   path.join(ROOT, "geo_suite", "vendor", "qml-to-reearth.js"),
 ];
@@ -25,7 +26,9 @@ function escapeForTemplate(src) {
 
 let body = "";
 for (const f of FILES) {
-  const raw = fs.readFileSync(f, "utf8").replace(/^export /gm, "");
+  const raw = fs.readFileSync(f, "utf8")
+    .replace(/^import\s+[^\n;]+;[ \t]*$/gm, "")
+    .replace(/^export /gm, "");
   body += `// --- ${path.basename(f)} (vendored, do not edit inline) ---\n` + raw + "\n";
 }
 
